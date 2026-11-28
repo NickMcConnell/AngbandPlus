@@ -174,10 +174,11 @@
 
 /*
  * OPTION: Define "L64" if a "long" is 64-bits.  See "h-types.h".
- * The only such platform that angband is ported to is currently
- * DEC Alpha AXP running OSF/1 (OpenVMS uses 32-bit longs).
+ * This is true on LP64 platforms (DEC Alpha under OSF/1, and all
+ * modern 64-bit Linux/Unix ports), where it makes "s32b"/"u32b"
+ * use "int" instead of "long" so they stay 32 bits wide.
  */
-#if defined(__alpha) && defined(__osf__)
+#if (defined(__alpha) && defined(__osf__)) || defined(__LP64__) || defined(_LP64)
 # define L64
 #endif
 
